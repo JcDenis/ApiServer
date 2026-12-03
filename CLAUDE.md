@@ -44,6 +44,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 * Other modules talk through it: DotclearWatch, DotclearWatchServer, daContribute and ClaudetteMcp (raw endpoint). A change of its endpoints or answers must keep them working.
 * Statistics are counted by `ApiServer::countCall()` just before a response is sent (`sendContent()`, `sendRaw()`, `ApiServerException`): a new exit point must call it too. Never count in a shutdown function: Dotclear has already closed the database and queries fail silently.
+* A response must contain only its own content: `ApiServer::startOutput()` (called in `Prepend`, before other modules are loaded) buffers the output of API requests, and `ApiServer::cleanOutput()` discards it just before `echo` in `sendContent()`, `sendRaw()` and `ApiServerException`. A new exit point must call it too, or a notice from another module breaks the JSON (and MCP connectors).
 * Data migrations example: user options moved to user preferences in 0.13, see `src/Install.php`.
 
 ## Testing
