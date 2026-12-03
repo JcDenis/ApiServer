@@ -38,6 +38,7 @@ class ApiServerException extends Exception
         // API code is in response content, HTTP status follows it
         http_response_code(self::httpCode($code));
         ApiServer::sendHeaders();
+        ApiServer::cleanOutput();
         echo (new ApiServerResponse(code: $code, message: $message))->encode();
         exit(1);
     }

@@ -179,6 +179,49 @@ class ApiServer
     }
 
     /**
+     * Start an output buffer if the request looks like an API request.
+     *
+     * Called as soon as possible (module prepend): any output written later
+     * by another module (PHP notice, Xdebug message, blank line...) stays in
+     * the buffer and is discarded by cleanOutput() before the response.
+     * A wrong guess is harmless: the buffer is flushed at the end of the script.
+     */
+    public static function startOutput(): void
+    {
+        $uri = implode(' ', [
+            is_string($_SERVER['QUERY_STRING'] ?? null) ? $_SERVER['QUERY_STRING'] : '',
+            is_string($_SERVER['PATH_INFO'] ?? null) ? $_SERVER['PATH_INFO'] : '',
+            is_string($_SERVER['REQUEST_URI'] ?? null) ? $_SERVER['REQUEST_URI'] : '',
+        ]);
+
+        if (preg_match('#(^|[\s/?])api/\w#', $uri) === 1) {
+            ob_start();
+        }
+    }
+
+    /**
+     * Discard any output written before the response.
+     *
+     * An API response must contain only its own content,
+     * a parasitic output breaks its format (JSON, MCP...).
+     */
+    public static function cleanOutput(): void
+    {
+        while (ob_get_level() > 0) {
+            $flags = ob_get_status()['flags'] ?? null;
+            $flags = is_int($flags) ? $flags : 0;
+            if (($flags & PHP_OUTPUT_HANDLER_REMOVABLE) === 0) {
+                if (($flags & PHP_OUTPUT_HANDLER_CLEANABLE) !== 0) {
+                    ob_clean();
+                }
+
+                break;
+            }
+            ob_end_clean();
+        }
+    }
+
+    /**
      * Count the called endpoint in statistics, once.
      *
      * Called just before a response is sent: the database

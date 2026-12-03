@@ -269,7 +269,8 @@ class ApiServerEndpoint
         // Send status header
         http_response_code($content->code);
 
-        // Send content
+        // Send content, alone
+        ApiServer::cleanOutput();
         echo $content->encode();
 
         exit;
@@ -302,7 +303,8 @@ class ApiServerEndpoint
         // Send status header
         http_response_code($code);
 
-        // Send content
+        // Send content, alone
+        ApiServer::cleanOutput();
         echo $content;
 
         exit;

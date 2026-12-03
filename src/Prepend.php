@@ -30,6 +30,9 @@ class Prepend
             return false;
         }
 
+        // Keep API responses free of other modules output
+        ApiServer::startOutput();
+
         // Json Web Token library v6.11.0, see https://github.com/firebase/php-jwt
         Autoloader::me()->addNamespace('Firebase\JWT', implode(DIRECTORY_SEPARATOR, [
             My::path(), 'lib', 'firebase', 'php-jwt', 'src',
