@@ -144,13 +144,13 @@ class ApiServerEndpoint
         // User is allready checked
         if (is_null($password) && $this->token->user !== '' && $this->token->user === $username) {
             // Only load user info
-            if (App::auth()->checkUser($username, null, null, false) === true) {
+            if (App::auth()->checkUser($username, null, null, false)) {
                 return;
             }
 
             // Check user perms
-        } elseif (App::auth()->checkUser($username, $password, null, false) === true
-         && App::auth()->check(My::id(), App::blog()->id())                 === true
+        } elseif (App::auth()->checkUser($username, $password, null, false)
+         && App::auth()->check(My::id(), App::blog()->id())
          && !App::status()->user()->isRestricted($_Int(App::auth()->getInfo('user_status')))
          && !App::auth()->mustChangePassword()
         ) {
@@ -184,8 +184,8 @@ class ApiServerEndpoint
         $_Int = fn (mixed $var, int $default = 0): int => $var !== null && is_numeric($val = $var) ? (int) $val : $default;
 
         if ($user_id !== ''
-         && App::auth()->checkUser($user_id, null, null, false)             === true
-         && App::auth()->check(My::id(), App::blog()->id())                 === true
+         && App::auth()->checkUser($user_id, null, null, false)
+         && App::auth()->check(My::id(), App::blog()->id())
          && !App::status()->user()->isRestricted($_Int(App::auth()->getInfo('user_status')))
          && !App::auth()->mustChangePassword()
         ) {
