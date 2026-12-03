@@ -1,3 +1,8 @@
+ApiServer 1.3 - 2026.12.03
+===========================================================
+* [fix] Discard output of other modules (PHP notices, Xdebug messages...) before API responses
+* [refactor] Apply Rector suggestions
+
 ApiServer 1.2 - 2026.11.20
 ===========================================================
 * [fix] Exact dashboard statistics and working clear button, calls counted as succeeded or failed
