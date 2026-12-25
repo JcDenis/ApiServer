@@ -136,7 +136,7 @@ class ApiServerEndpoint
      * * User MUST have ApiServer
      * * User status MUST be valid
      */
-    protected function setUser(string $username, ?string $password = null): void
+    protected function setUser(string $username, #[\SensitiveParameter] ?string $password = null): void
     {
         // Variable data helpers
         $_Int = fn (mixed $var, int $default = 0): int => $var !== null && is_numeric($val = $var) ? (int) $val : $default;
