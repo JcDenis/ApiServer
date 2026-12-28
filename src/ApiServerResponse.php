@@ -47,7 +47,7 @@ class ApiServerResponse
      *
      * @param   string  $content    The json encoded content.
      */
-    public static function decode(string $content): ApiServerResponse
+    public static function decode(string $content): self
     {
         $res = [
             'content' => [],
